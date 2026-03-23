@@ -1189,118 +1189,336 @@ img {
 .delay-3 { transition-delay: 0.3s; }
 
 /* ==========================================
-   Responsive Styles
+   Responsive Styles - Enhanced
    ========================================== */
-@media (max-width: 1024px) {
-    .hero-title { font-size: 3rem; }
+
+/* Large Tablet (1199px) */
+@media (max-width: 1199px) {
+    .container { max-width: 960px; }
     
-    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-title { font-size: 3.5rem; }
     
-    .why-choose-grid { grid-template-columns: repeat(2, 1fr); }
+    .services-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; }
     
-    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-choose-grid { grid-template-columns: repeat(3, 1fr); gap: 25px; }
     
-    .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid { gap: 20px; }
     
-    .footer-content { grid-template-columns: 1fr 1fr; }
-    
-    .pricing-grid { flex-direction: column; gap: 25px; }
-    
-    .baker-wrapper {
-        flex-direction: column;
-        text-align: center;
-        padding: 35px;
-    }
-    
-    .baker-image { margin: 0 auto; }
-    
-    .baker-content .section-subtitle,
-    .baker-content .section-title { text-align: center; }
+    .footer-content { gap: 35px; }
 }
 
-@media (max-width: 768px) {
-    .hamburger { display: block; }
+/* Tablet (991px) */
+@media (max-width: 991px) {
+    .container { max-width: 720px; }
+    
+    /* Navbar - Switch to mobile menu for tablets */
+    .navbar { height: 75px; }
+    
+    .hamburger { display: block; width: 44px; height: 44px; }
+    .hamburger span { height: 3px; }
     
     .btn-nav-whatsapp { display: none; }
     
     .nav-menu {
         position: fixed;
-        top: 85px;
+        top: 75px;
         left: -100%;
         width: 100%;
-        height: calc(100vh - 85px);
+        height: calc(100vh - 75px);
         background: var(--white);
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        gap: 28px;
+        gap: 24px;
         transition: var(--transition);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
     }
     
     .nav-menu.active { left: 0; }
     
-    .nav-link { font-size: 1.1rem; }
+    .nav-link { font-size: 1.15rem; }
     
+    .hero { padding: 120px 0 80px; }
+    .hero-title { font-size: 3rem; }
+    .hero-subtitle { font-size: 1.1rem; }
+    
+    /* Sections */
+    .about, .meet-baker, .services, .why-choose-us, .gallery, 
+    .testimonials, .contact { padding: 80px 0; }
+    
+    .section-title { font-size: 2.5rem; }
+    
+    /* Services */
+    .services-grid { grid-template-columns: repeat(2, 1fr); gap: 25px; }
+    .service-card { padding: 35px 25px; }
+    
+    /* Why Choose Us */
+    .why-choose-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .why-choose-card { padding: 30px 20px; }
+    
+    /* Gallery */
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    
+    /* Testimonials */
+    .testimonials-grid { grid-template-columns: repeat(2, 1fr); gap: 25px; }
+    .testimonial-card { padding: 32px; }
+    
+    /* Contact */
+    .contact-wrapper { gap: 40px; }
+    .contact-form { padding: 35px; }
+    
+    /* Footer */
+    .footer { padding: 55px 0 20px; }
+    .footer-content { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+    
+    /* Baker */
+    .baker-wrapper { padding: 40px; gap: 40px; }
+    .baker-image img { width: 260px; height: 340px; }
+    
+    /* About - tablet specific */
+    .about-wrapper {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+    
+    .about-badge { left: 20px; bottom: -20px; }
+    
+    /* Pricing */
+    .pricing-banner { padding: 35px 0; }
+    
+    /* Floating WhatsApp - show on tablet */
+    .floating-whatsapp-text { display: none; }
+    
+    /* Nav Backdrop for tablet */
+    .nav-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+        z-index: 999;
+    }
+    
+    .nav-backdrop.active {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+/* Mobile Landscape (767px) */
+@media (max-width: 767px) {
+    .container { max-width: 540px; }
+    
+    /* Navbar */
+    .navbar { height: 70px; }
+    .hamburger { display: block; width: 44px; height: 44px; }
+    .hamburger span { height: 3px; }
+    
+    .btn-nav-whatsapp { display: none; }
+    
+    .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: var(--white);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 24px;
+        transition: var(--transition);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .nav-menu.active { left: 0; }
+    
+    .nav-link { font-size: 1.15rem; }
+    
+    /* Hero */
+    .hero { padding: 100px 0 60px; min-height: auto; }
     .hero-title { font-size: 2.4rem; }
+    .hero-subtitle { font-size: 1rem; }
     
-    .hero-subtitle { font-size: 1.05rem; }
+    .hero-buttons { flex-direction: column; align-items: center; gap: 15px; }
+    .hero-delivery, .hero-urgency { 
+        font-size: 0.85rem; 
+        padding: 12px 20px; 
+        display: inline-block;
+    }
     
-    .hero-delivery, .hero-urgency { font-size: 0.9rem; padding: 10px 18px; }
+    .btn-large { padding: 16px 32px; font-size: 1rem; min-height: 50px; }
     
-    .btn-large { padding: 15px 30px; font-size: 1rem; }
+    /* Sections */
+    .about, .meet-baker, .services, .why-choose-us, .gallery, 
+    .testimonials, .contact { padding: 60px 0; }
     
+    .section-title { font-size: 2.1rem; }
+    .section-subtitle { font-size: 0.9rem; }
+    
+    /* About */
     .about-wrapper {
         grid-template-columns: 1fr;
-        gap: 45px;
+        gap: 35px;
     }
     
     .about-image { order: 1; }
-    .about-content { order: 2; }
+    .about-content { order: 2; text-align: center; }
     .about-content .section-subtitle,
     .about-content .section-title { text-align: center; }
+    .about-features { align-items: center; }
+    .about-badge { left: 50%; transform: translateX(-50%); }
     
-    .services-grid { grid-template-columns: 1fr; }
+    /* Baker */
+    .baker-wrapper {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px;
+        gap: 30px;
+    }
     
-    .why-choose-grid { grid-template-columns: 1fr; }
+    .baker-image { margin: 0 auto; }
+    .baker-image img { width: 220px; height: 280px; }
     
-    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .baker-content .section-subtitle,
+    .baker-content .section-title { text-align: center; }
     
-    .testimonials-grid { grid-template-columns: 1fr; }
+    /* Services */
+    .services-grid { grid-template-columns: 1fr; gap: 22px; }
+    .service-card { padding: 32px 24px; }
+    .service-icon { width: 70px; height: 70px; }
+    .service-icon i { font-size: 1.8rem; }
+    .service-title { font-size: 1.4rem; }
     
-    .contact-wrapper { grid-template-columns: 1fr; }
+    /* Why Choose Us */
+    .why-choose-grid { grid-template-columns: 1fr; gap: 18px; }
+    .why-choose-card { padding: 28px 22px; }
+    .why-choose-icon { width: 65px; height: 65px; }
     
-    .section-title { font-size: 2rem; }
+    /* Gallery */
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
     
+    /* Testimonials */
+    .testimonials-grid { grid-template-columns: 1fr; gap: 22px; }
+    .testimonial-card { padding: 28px; }
+    
+    /* Contact */
+    .contact-wrapper { grid-template-columns: 1fr; gap: 30px; }
+    .contact-form { padding: 28px; }
+    .contact-info { order: 2; }
+    
+    .form-group { margin-bottom: 20px; }
+    .form-group input,
+    .form-group textarea { padding: 14px 18px; min-height: 48px; }
+    
+    /* Pricing */
+    .pricing-banner { padding: 28px 0; }
+    .pricing-grid { flex-direction: column; gap: 20px; }
+    
+    /* Footer */
+    .footer { padding: 45px 0 20px; }
     .footer-content {
         grid-template-columns: 1fr;
+        gap: 28px;
         text-align: center;
     }
     
     .social-icons { justify-content: center; }
+    .social-icons a { width: 44px; height: 44px; }
     
+    .footer-links a,
+    .footer-services a { padding: 8px; display: inline-block; }
+    
+    /* Floating WhatsApp */
     .floating-whatsapp-content { padding: 12px 20px; }
     .floating-whatsapp-text { display: none; }
     
-    .pricing-banner { padding: 28px 0; }
-    
-    .baker-image img { width: 240px; height: 300px; }
-    
-    .logo { font-size: 1.5rem; }
-    .logo-icon { width: 38px; height: 38px; font-size: 1rem; }
+    /* Logo */
+    .logo { font-size: 1.45rem; }
+    .logo-icon { width: 36px; height: 36px; font-size: 0.95rem; }
 }
 
-@media (max-width: 480px) {
+/* Mobile Portrait (575px) */
+@media (max-width: 575px) {
+    .container { width: 100%; padding: 0 20px; }
+    
+    /* Hero */
     .hero-title { font-size: 2rem; }
+    .hero-subtitle { font-size: 0.95rem; }
+    .hero { padding: 90px 0 50px; }
     
-    .btn { padding: 13px 26px; font-size: 0.9rem; }
+    /* Sections */
+    .about, .meet-baker, .services, .why-choose-us, .gallery, 
+    .testimonials, .contact { padding: 50px 0; }
     
-    .service-card { padding: 32px 22px; }
+    .section-title { font-size: 1.85rem; }
     
-    .contact-form { padding: 28px; }
+    /* Buttons */
+    .btn { padding: 14px 24px; font-size: 0.9rem; min-height: 44px; }
+    .btn-large { padding: 14px 28px; font-size: 0.95rem; }
     
+    /* Cards */
+    .service-card { padding: 28px 20px; }
+    .testimonial-card { padding: 24px; }
+    .contact-form { padding: 24px; }
+    .contact-card { padding: 24px; }
+    
+    /* Gallery */
+    .gallery-grid { grid-template-columns: 1fr; gap: 15px; }
+    
+    /* Baker */
+    .baker-wrapper { padding: 24px; }
+    .baker-image img { width: 180px; height: 240px; }
+    
+    /* Footer */
+    .footer { padding: 40px 0 18px; }
+    .footer-brand p { font-size: 0.85rem; }
+    
+    /* Logo */
     .logo { font-size: 1.3rem; }
+    .logo-icon { width: 32px; height: 32px; font-size: 0.85rem; }
     
-    .gallery-grid { grid-template-columns: 1fr; }
+    /* Form */
+    .form-group input,
+    .form-group textarea { font-size: 0.9rem; padding: 12px 16px; }
     
-    .testimonial-card { padding: 28px; }
+    /* Contact item */
+    .contact-item i { width: 40px; height: 40px; }
+    
+    /* About badge */
+    .about-badge { padding: 10px 20px; font-size: 0.8rem; }
+    
+    /* Navbar */
+    .navbar { height: 65px; }
+    .nav-menu { top: 65px; height: calc(100vh - 65px); }
+    
+    /* Mobile Menu Backdrop */
+    .nav-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+        z-index: 999;
+    }
+    
+    .nav-backdrop.active {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+/* Extra small devices */
+@media (max-width: 400px) {
+    .hero-title { font-size: 1.75rem; }
+    .section-title { font-size: 1.65rem; }
+    .btn { padding: 12px 20px; font-size: 0.85rem; }
 }

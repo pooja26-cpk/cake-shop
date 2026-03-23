@@ -7,11 +7,15 @@ document.addEventListener('DOMContentLoaded', function() {
     // Mobile Navigation Toggle
     const hamburger = document.getElementById('hamburger');
     const navMenu = document.getElementById('nav-menu');
+    const navBackdrop = document.getElementById('nav-backdrop');
     const navLinks = document.querySelectorAll('.nav-link');
 
     hamburger.addEventListener('click', () => {
         hamburger.classList.toggle('active');
         navMenu.classList.toggle('active');
+        if (navBackdrop) {
+            navBackdrop.classList.toggle('active');
+        }
     });
 
     // Close mobile menu when clicking a link
@@ -19,6 +23,9 @@ document.addEventListener('DOMContentLoaded', function() {
         link.addEventListener('click', () => {
             hamburger.classList.remove('active');
             navMenu.classList.remove('active');
+            if (navBackdrop) {
+                navBackdrop.classList.remove('active');
+            }
         });
     });
 
