@@ -1,5 +1,5 @@
 /* ==========================================
-   Pooja Cakes - Main JavaScript
+   Sweet Bliss Cakes - Main JavaScript
    ========================================== */
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -127,14 +127,14 @@ document.addEventListener('DOMContentLoaded', function() {
             }
             
             // Build WhatsApp message with all details
-            let whatsappMessage = `Hi Pooja Cakes, I want to order a cake!\n\n`;
+            let whatsappMessage = `Hi Sweet Bliss cakes, I want to order a cake!\n\n`;
             whatsappMessage += `Name: ${name}\n`;
             if (phone) whatsappMessage += `Phone: ${phone}\n`;
             if (email) whatsappMessage += `Email: ${email}\n`;
             whatsappMessage += `\nMessage: ${message}`;
             
             const encodedMessage = encodeURIComponent(whatsappMessage);
-            const whatsappUrl = `https://wa.me/919876543210?text=${encodedMessage}`;
+            const whatsappUrl = `https://wa.me/919786980509?text=${encodedMessage}`;
             
             // Open WhatsApp
             window.open(whatsappUrl, '_blank');
@@ -308,7 +308,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.head.appendChild(styleSheet);
 
     // Console Welcome Message
-    console.log('%c🍰 Pooja Cakes - Chennai', 'font-size: 24px; font-weight: bold; color: #FF6B9D;');
-    console.log('%cBest Cake Shop in Chennai | Order on WhatsApp: +91 98765 43210', 'color: #666;');
+    console.log('%c🍰 Sweet Bliss Cakes - Chennai', 'font-size: 24px; font-weight: bold; color: #FF6B9D;');
+    console.log('%cBest Cake Shop in Chennai | Order on WhatsApp: +91 97869 80509', 'color: #666;');
     
 });
